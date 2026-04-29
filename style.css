@@ -1,0 +1,167 @@
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Enhancing the dropzone text for premium feel */
+#dropzone h2 {
+    letter-spacing: -0.02em;
+}
+
+/* Star Rating Bar Animation */
+.rating-bar-fill {
+    transition: width 1.5s cubic-bezier(0.65, 0, 0.35, 1);
+    box-shadow: 0 0 10px rgba(6, 78, 59, 0.2);
+}
+
+/* Infinite Marquee Animation */
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 30s linear infinite;
+}
+
+/* Pause animation on hover */
+.hover\:pause:hover {
+    animation-play-state: paused;
+}
+
+/* Ensure review text wraps inside the slider cards */
+.whitespace-normal {
+    white-space: normal;
+}
+
+#imageGrid img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain; /* Ensures the whole image is visible without cropping */
+    background-color: #f8fafc; /* A very light grey so you can see the card area */
+}
+
+/* Custom Scrollbar for the Image Strip */
+.custom-scrollbar::-webkit-scrollbar {
+    height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #e2e8f0; /* Light slate */
+    border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #059669; /* Royal Green on hover */
+}
+
+/* Mobile Responsive Grid */
+#imageGrid {
+    display: flex;
+    flex-wrap: wrap; /* Allows items to wrap to the next line on mobile */
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1rem;
+}
+
+@media (min-width: 768px) {
+    #imageGrid {
+        flex-wrap: nowrap; /* Stays as a horizontal strip on Desktop */
+        justify-content: flex-start;
+        overflow-x: auto;
+    }
+}
+
+/* Adjust the Workspace padding for smaller screens */
+#workspace {
+    padding: 1rem;
+    width: 100%;
+}
+
+/* This ensures the scrollbar has "breathing room" to be seen */
+#imageGrid {
+    padding-bottom: 15px !important; 
+    margin-bottom: -15px;
+    display: flex;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Force the scrollbar to be visible even when not scrolling */
+#imageGrid::-webkit-scrollbar {
+    display: block !important;
+    height: 6px;
+}
+
+/* Mobile Optimization */
+@media (max-width: 768px) {
+    /* Reduce overall container padding so elements don't feel squashed */
+    body {
+        padding: 10px !important;
+    }
+
+    /* Stack the header/title area */
+    .header-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    /* Ensure the main workspace takes full width without side-scrolling the whole page */
+    #workspace {
+        padding: 1.5rem 1rem !important;
+        border-radius: 1.5rem !important;
+    }
+
+    /* Change the image grid from a horizontal strip to a wrapping grid */
+    #imageGrid {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 15px;
+        overflow-x: hidden !important; /* Kill the horizontal scroll on mobile */
+        padding-bottom: 0 !important;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        /* Prevents bottom nav from hiding the Download button */
+        padding-bottom: 20px !important;
+    }
+}
+
+.action-btn {
+    width: 48px; /* Slightly larger than standard for maximum visibility */
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px; /* Matches your card's rounded corners */
+    background: #f8fafc; /* Very light slate */
+    border: 1.5px solid #e2e8f0;
+    color: #475569; /* Slate 600 for high legibility */
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.action-btn:hover {
+    background: white;
+    border-color: #059669; /* Royal Green border on hover */
+    color: #059669;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
+}
+
+.action-btn-danger:hover {
+    border-color: #ef4444; /* Red border for delete */
+    color: #ef4444;
+}
